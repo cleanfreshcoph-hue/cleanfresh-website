@@ -340,6 +340,19 @@
     .nav-links a{font-size:0.8rem;}
     .nav-right .btn-gold{padding:9px 14px;font-size:0.82rem;}
   }
+
+  /* Christmas tree beside the logo (shown Oct 25 – Jan 6 by the script after the header) */
+  .brand{display:flex;align-items:center;gap:8px;}
+  .xmas-tree{display:block;height:42px;width:auto;flex:none;filter:drop-shadow(0 0 6px rgba(255,214,57,0.35));}
+  .xmas-tree[hidden]{display:none;}
+  .xmas-tree .xt-bulb{animation:xt-blink 1.4s steps(1,end) infinite;}
+  .xmas-tree .xt-star{transform-origin:26px 7px;animation:xt-glow 1.6s ease-in-out infinite alternate;}
+  @keyframes xt-blink{0%{opacity:1;}50%{opacity:0.2;}}
+  @keyframes xt-glow{from{opacity:0.7;transform:scale(0.92);}to{opacity:1;transform:scale(1.08);}}
+  @media (max-width:420px){ .xmas-tree{height:36px;} }
+  @media (min-width:901px){ .nav-links a,nav .btn{white-space:nowrap;} }
+  @media (min-width:901px) and (max-width:1360px){ .nav-links{gap:16px;} .xmas-tree{height:36px;} }
+  @media (prefers-reduced-motion:reduce){ .xmas-tree .xt-bulb,.xmas-tree .xt-star{animation:none;} }
 </style>
 <link rel="stylesheet" href="assets/css/theme.css">
 </head>
@@ -347,7 +360,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Clean Fresh Co." width="72" height="50"></a>
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Clean Fresh Co." width="72" height="50"><svg class="xmas-tree" viewBox="0 0 52 62" aria-hidden="true" focusable="false" hidden><rect x="22" y="52" width="8" height="8" rx="1.5" fill="#8B5A2B"/><polygon points="26,22 46,54 6,54" fill="#14834F"/><polygon points="26,14 41,40 11,40" fill="#1BA160"/><polygon points="26,7 36,27 16,27" fill="#25B871"/><path d="M14 36 Q26 42 37 34 M10 49 Q26 56 42 47" stroke="#FFD639" stroke-width="1.4" fill="none" opacity="0.85"/><circle class="xt-bulb" cx="19" cy="20" r="2" fill="#FF4D4D" style="animation-delay:0.00s"/><circle class="xt-bulb" cx="28" cy="24" r="2" fill="#FFD639" style="animation-delay:0.27s"/><circle class="xt-bulb" cx="15" cy="33" r="2" fill="#5BC8FF" style="animation-delay:0.54s"/><circle class="xt-bulb" cx="26" cy="36" r="2" fill="#FF9F1C" style="animation-delay:0.81s"/><circle class="xt-bulb" cx="34" cy="32" r="2" fill="#FFFFFF" style="animation-delay:1.08s"/><circle class="xt-bulb" cx="12" cy="45" r="2" fill="#FF4D4D" style="animation-delay:1.35s"/><circle class="xt-bulb" cx="22" cy="48" r="2" fill="#5BC8FF" style="animation-delay:0.22s"/><circle class="xt-bulb" cx="32" cy="47" r="2" fill="#FFD639" style="animation-delay:0.49s"/><circle class="xt-bulb" cx="40" cy="44" r="2" fill="#FF9F1C" style="animation-delay:0.76s"/><circle class="xt-bulb" cx="17" cy="40" r="2" fill="#9BF0B5" style="animation-delay:1.03s"/><polygon class="xt-star" points="26,0 28.1,5 33.4,5.3 29.3,8.6 30.7,13.8 26,10.9 21.3,13.8 22.7,8.6 18.6,5.3 23.9,5" fill="#FFD639" stroke="#FFF6C9" stroke-width="0.6"/></svg></a><script>(function(){var d=new Date(),m=d.getMonth(),t=d.getDate();if((m===9&&t>=25)||m===10||m===11||(m===0&&t<=6)){var e=document.querySelector(".xmas-tree");if(e)e.removeAttribute("hidden");}})();</script>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="pricing.html">Pricing</a>
