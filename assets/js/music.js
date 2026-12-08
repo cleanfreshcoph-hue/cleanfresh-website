@@ -43,25 +43,31 @@
     btn.title = on ? 'Pause music' : 'Play music';
   }
 
+  /* Gentle fade-in where the browser allows volume changes (iPhone Safari ignores them; that is fine) */
   var fadeT = null;
-  function fadeTo(v, done) {
+  function fadeIn() {
     clearInterval(fadeT);
+    var ticks = 0;
     fadeT = setInterval(function () {
-      var d = v - audio.volume, step = 0.03;
-      if (Math.abs(d) <= step) { audio.volume = v; clearInterval(fadeT); if (done) done(); }
-      else audio.volume = Math.max(0, Math.min(1, audio.volume + (d > 0 ? step : -step)));
+      ticks++;
+      var next = Math.min(VOL, audio.volume + 0.03);
+      try { audio.volume = next; } catch (e) {}
+      if (audio.volume >= VOL - 0.001 || ticks > 40) clearInterval(fadeT);
     }, 50);
   }
   var resumed = false;
   function play() {
     if (!resumed) { resumed = true; var t = parseFloat(store.get('cfcMusicT')); if (t > 0) { try { audio.currentTime = t; } catch (e) {} } }
     var p = audio.play();
-    render(true); store.set('cfcMusic', 'on'); fadeTo(VOL);
+    render(true); store.set('cfcMusic', 'on'); fadeIn();
     if (p && p.catch) p.catch(function () { render(false); });
   }
-  function pause() { render(false); store.set('cfcMusic', 'paused'); fadeTo(0, function () { audio.pause(); }); }
+  /* Pause straight away: never wait on a volume fade, which iPhones skip */
+  function pause() { clearInterval(fadeT); audio.pause(); render(false); store.set('cfcMusic', 'paused'); }
 
-  btn.addEventListener('click', function (e) { e.stopPropagation(); if (audio.paused || btn.getAttribute('aria-pressed') !== 'true') play(); else pause(); });
+  btn.addEventListener('click', function (e) { e.stopPropagation(); off(); if (audio.paused) play(); else pause(); });
+  audio.addEventListener('pause', function () { render(false); });
+  audio.addEventListener('play', function () { render(true); });
 
   /* First tap or click anywhere starts the music, unless the visitor paused it earlier */
   function firstTouch(e) {
