@@ -9,7 +9,7 @@
 
   var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
-  var VOL = 0.35;
+  var VOL = 0.25; /* soft background level, same on every device */
   var audio = new Audio('assets/audio/christmas.mp3');
   audio.loop = true; audio.preload = 'none'; audio.volume = 0;
 
@@ -43,10 +43,30 @@
     btn.title = on ? 'Pause music' : 'Play music';
   }
 
-  /* Gentle fade-in where the browser allows volume changes (iPhone Safari ignores them; that is fine) */
+  /* Volume: iPhone Safari ignores audio.volume, so route the sound through a Web Audio gain node,
+     which every current browser (iPhone included) respects. Falls back to audio.volume if that fails. */
+  var actx = null, gain = null;
+  function setupGain() {
+    if (actx || gain === false) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { gain = false; return; }
+    try {
+      actx = new AC();
+      var src = actx.createMediaElementSource(audio);
+      gain = actx.createGain(); gain.gain.value = 0;
+      src.connect(gain); gain.connect(actx.destination);
+      audio.volume = 1;
+    } catch (e) { actx = null; gain = false; }
+  }
   var fadeT = null;
   function fadeIn() {
     clearInterval(fadeT);
+    if (gain) {
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+      try { gain.gain.cancelScheduledValues(actx.currentTime); gain.gain.setValueAtTime(gain.gain.value, actx.currentTime); gain.gain.linearRampToValueAtTime(VOL, actx.currentTime + 1.2); }
+      catch (e) { gain.gain.value = VOL; }
+      return;
+    }
     var ticks = 0;
     fadeT = setInterval(function () {
       ticks++;
@@ -58,6 +78,8 @@
   var resumed = false;
   function play() {
     if (!resumed) { resumed = true; var t = parseFloat(store.get('cfcMusicT')); if (t > 0) { try { audio.currentTime = t; } catch (e) {} } }
+    setupGain();
+    if (actx && actx.state === 'suspended' && actx.resume) actx.resume();
     var p = audio.play();
     render(true); store.set('cfcMusic', 'on'); fadeIn();
     if (p && p.catch) p.catch(function () { render(false); });
@@ -68,6 +90,8 @@
   btn.addEventListener('click', function (e) { e.stopPropagation(); off(); if (audio.paused) play(); else pause(); });
   audio.addEventListener('pause', function () { render(false); });
   audio.addEventListener('play', function () { render(true); });
+  /* iPhones suspend web audio when the screen locks or the app switches: wake it when the visitor comes back */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && actx && actx.state !== 'running' && !audio.paused && actx.resume) actx.resume(); });
 
   /* First tap or click anywhere starts the music, unless the visitor paused it earlier */
   function firstTouch(e) {
