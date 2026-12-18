@@ -37,6 +37,12 @@
   .opts input:focus-visible + label{outline:2px solid var(--sky);outline-offset:2px;}
   textarea{width:100%;min-height:90px;border:1.5px solid #E4E1D3;border-radius:14px;padding:12px;font:inherit;font-size:0.95rem;resize:vertical;}
   textarea:focus{outline:none;border-color:var(--navy);}
+  .sub-cta{background:#FFF8D6;border:1px solid #F3E39A;border-radius:12px;padding:10px 12px;font-size:0.9rem;color:#4A4210;margin:-2px 0 12px;}
+  .sub-cta b{color:var(--navy);}
+  input[type=email]{width:100%;border:1.5px solid #E4E1D3;border-radius:14px;padding:12px;font:inherit;font-size:0.95rem;}
+  input[type=email]:focus{outline:none;border-color:var(--navy);}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:0.84rem;color:#3E4568;margin-top:10px;cursor:pointer;}
+  .consent input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--navy);}
   .hint{font-size:0.82rem;color:#6B7194;margin-top:-6px;margin-bottom:10px;}
   button{width:100%;background:var(--gold);color:var(--navy-deep);border:none;border-radius:999px;padding:15px;font-weight:700;font-size:1rem;cursor:pointer;font-family:'Inter';}
   button:disabled{opacity:0.6;cursor:default;}
@@ -73,6 +79,7 @@
 
       <fieldset>
         <legend><span>2</span>When should we remind you about your next deep cleaning?</legend>
+        <p class="sub-cta">🔔 <b>Subscribe now, it's free!</b> We'll message you when it's time, so your sofa, mattress and carpets stay fresh and last longer.</p>
         <div class="opts three">
           <input type="radio" name="rem" id="rem-3" value="3"><label for="rem-3">3 months<small>Recommended</small></label>
           <input type="radio" name="rem" id="rem-6" value="6"><label for="rem-6">6 months<small>&nbsp;</small></label>
@@ -81,6 +88,13 @@
         <div class="opts" style="margin-top:10px">
           <input type="radio" name="rem" id="rem-0" value=""><label for="rem-0">No reminder, thanks</label>
         </div>
+      </fieldset>
+
+      <fieldset id="emailBox">
+        <legend>Your email <span style="background:none;color:#6B7194;width:auto;font-weight:500;font-size:0.85rem">(optional)</span></legend>
+        <p class="hint">We'll send your reminder here too, plus exclusive promos.</p>
+        <input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@email.com">
+        <label class="consent"><input type="checkbox" id="consent"> I agree that Clean Fresh Co. may email me reminders and promos. I can unsubscribe anytime.</label>
       </fieldset>
 
       <fieldset>
@@ -143,9 +157,11 @@
     var rec = document.querySelector('input[name="rec"]:checked');
     var rem = document.querySelector('input[name="rem"]:checked');
     if (!rec || !rem) { $("err").textContent = "Please answer both questions."; return; }
+    var email = $("email").value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("err").textContent = "Please check your email address."; return; }
     $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Sending…";
     var months = rem.value ? Number(rem.value) : null;
-    rpc("submit_followup", { p_job: job, p_recommend: rec.value, p_remind_months: months, p_comment: $("comment").value })
+    rpc("submit_followup", { p_job: job, p_recommend: rec.value, p_remind_months: months, p_comment: $("comment").value, p_email: email || null, p_email_consent: !!email && $("consent").checked })
       .then(function (ok) {
         if (!ok) throw new Error("rejected");
         var label = { 3: "3 months", 6: "6 months", 12: "1 year" }[months];
