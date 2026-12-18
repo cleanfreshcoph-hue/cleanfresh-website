@@ -59,7 +59,7 @@
 <header>
   <a href="/"><img src="assets/logo.png" alt="Clean Fresh Co."></a>
   <h1 id="hello">Salamat po! 💙</h1>
-  <p id="sub">Two quick questions about your cleaning. It takes 30 seconds.</p>
+  <p id="sub">Three quick questions about your cleaning. It takes 30 seconds.</p>
 </header>
 
 <main>
@@ -83,15 +83,12 @@
           <input type="radio" name="rem" id="rem-6" value="6"><label for="rem-6">6 months<small>&nbsp;</small></label>
           <input type="radio" name="rem" id="rem-12" value="12"><label for="rem-12">1 year<small>&nbsp;</small></label>
         </div>
-        <div class="opts" style="margin-top:10px">
-          <input type="radio" name="rem" id="rem-0" value=""><label for="rem-0">No reminder, thanks</label>
-        </div>
       </fieldset>
 
       <fieldset id="emailBox">
-        <legend>Your email <span style="background:none;color:#6B7194;width:auto;font-weight:500;font-size:0.85rem">(optional)</span></legend>
-        <p class="hint">We'll send your reminder here too, plus exclusive promos.</p>
-        <input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@email.com">
+        <legend><span>3</span>Your email</legend>
+        <p class="hint">We'll send your reminder here.</p>
+        <input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
         <label class="consent"><input type="checkbox" id="consent"> I agree that Clean Fresh Co. may email me reminders and promos. I can unsubscribe anytime.</label>
       </fieldset>
 
@@ -154,9 +151,10 @@
     e.preventDefault();
     var rec = document.querySelector('input[name="rec"]:checked');
     var rem = document.querySelector('input[name="rem"]:checked');
-    if (!rec || !rem) { $("err").textContent = "Please answer both questions."; return; }
+    if (!rec || !rem) { $("err").textContent = "Please answer questions 1 and 2."; return; }
     var email = $("email").value.trim();
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("err").textContent = "Please check your email address."; return; }
+    if (!email) { $("err").textContent = "Please enter your email so we can send your reminder."; $("email").focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("err").textContent = "Please check your email address."; $("email").focus(); return; }
     $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Sending…";
     var months = rem.value ? Number(rem.value) : null;
     rpc("submit_followup", { p_job: job, p_recommend: rec.value, p_remind_months: months, p_comment: $("comment").value, p_email: email || null, p_email_consent: !!email && $("consent").checked })
