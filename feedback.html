@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1236">
+<title>How was your cleaning? — Clean Fresh Co.</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#121B4E;--navy-deep:#0A1236;--gold:#FFD639;--cream:#F5F3EA;--sky:#8FD6EC;--ink:#1B2340;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;min-height:100vh;}
+  h1,h2,legend{font-family:'Baloo 2',sans-serif;}
+  header{background:radial-gradient(ellipse at 20% -10%, #1B2670 0%, var(--navy) 55%, var(--navy-deep) 100%);color:var(--cream);padding:22px 20px 70px;text-align:center;}
+  header img{height:46px;margin:0 auto 18px;display:block;}
+  header h1{font-size:1.7rem;line-height:1.2;margin-bottom:6px;}
+  header p{opacity:0.8;font-size:0.95rem;}
+  main{max-width:520px;margin:-48px auto 40px;padding:0 16px;}
+  .card{background:#fff;border:1px solid #E4E1D3;border-radius:18px;padding:24px 20px;box-shadow:0 14px 30px rgba(18,27,78,0.08);}
+  fieldset{border:none;margin-bottom:26px;}
+  legend{font-weight:700;color:var(--navy);font-size:1.08rem;line-height:1.3;margin-bottom:12px;}
+  legend span{display:inline-block;background:var(--navy);color:var(--sky);border-radius:50%;width:24px;height:24px;text-align:center;font-size:0.8rem;line-height:24px;margin-right:6px;font-family:'Inter';}
+  .opts{display:grid;gap:10px;}
+  .opts.three{grid-template-columns:repeat(3,1fr);}
+  .opts label{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;border:1.5px solid #E4E1D3;border-radius:14px;padding:13px 10px;cursor:pointer;font-weight:600;font-size:0.95rem;transition:border-color .15s, background .15s;}
+  .opts.three label{flex-direction:column;gap:2px;font-size:0.9rem;}
+  .opts label .emo{font-size:1.5rem;}
+  .opts label small{display:block;font-weight:500;color:#6B7194;font-size:0.78rem;}
+  .opts input{position:absolute;opacity:0;pointer-events:none;}
+  .opts input:checked + label{border-color:var(--navy);background:#EEF0FA;}
+  .opts input:focus-visible + label{outline:2px solid var(--sky);outline-offset:2px;}
+  textarea{width:100%;min-height:90px;border:1.5px solid #E4E1D3;border-radius:14px;padding:12px;font:inherit;font-size:0.95rem;resize:vertical;}
+  textarea:focus{outline:none;border-color:var(--navy);}
+  .hint{font-size:0.82rem;color:#6B7194;margin-top:-6px;margin-bottom:10px;}
+  button{width:100%;background:var(--gold);color:var(--navy-deep);border:none;border-radius:999px;padding:15px;font-weight:700;font-size:1rem;cursor:pointer;font-family:'Inter';}
+  button:disabled{opacity:0.6;cursor:default;}
+  .msg{text-align:center;padding:12px 4px;}
+  .msg h2{color:var(--navy);font-size:1.4rem;margin-bottom:8px;}
+  .msg p{color:#3E4568;margin-bottom:10px;}
+  .msg a{color:var(--navy);font-weight:700;text-decoration:underline;}
+  .err{color:#B42318;font-size:0.88rem;text-align:center;margin-top:10px;min-height:1em;}
+  footer{text-align:center;font-size:0.8rem;color:#6B7194;padding-bottom:30px;}
+  footer a{color:var(--navy);font-weight:600;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><img src="assets/logo.png" alt="Clean Fresh Co."></a>
+  <h1 id="hello">Salamat po! 💙</h1>
+  <p id="sub">Two quick questions about your cleaning. It takes 30 seconds.</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="msg" id="loading"><p>Loading…</p></div>
+
+    <form id="form" hidden>
+      <fieldset>
+        <legend><span>1</span>Would you recommend Clean Fresh Co. to a friend or family member?</legend>
+        <div class="opts three">
+          <input type="radio" name="rec" id="rec-yes" value="yes"><label for="rec-yes"><span class="emo">👍</span>Yes</label>
+          <input type="radio" name="rec" id="rec-maybe" value="maybe"><label for="rec-maybe"><span class="emo">🤔</span>Maybe</label>
+          <input type="radio" name="rec" id="rec-no" value="no"><label for="rec-no"><span class="emo">👎</span>No</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span>When should we remind you about your next deep cleaning?</legend>
+        <div class="opts three">
+          <input type="radio" name="rem" id="rem-3" value="3"><label for="rem-3">3 months<small>Recommended</small></label>
+          <input type="radio" name="rem" id="rem-6" value="6"><label for="rem-6">6 months<small>&nbsp;</small></label>
+          <input type="radio" name="rem" id="rem-12" value="12"><label for="rem-12">1 year<small>&nbsp;</small></label>
+        </div>
+        <div class="opts" style="margin-top:10px">
+          <input type="radio" name="rem" id="rem-0" value=""><label for="rem-0">No reminder, thanks</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend id="cmtLabel">Anything we can improve? <span style="background:none;color:#6B7194;width:auto;font-weight:500;font-size:0.85rem">(optional)</span></legend>
+        <textarea id="comment" maxlength="2000" placeholder="Tell us what went well or what we can do better."></textarea>
+      </fieldset>
+
+      <button type="submit" id="send">Send</button>
+      <div class="err" id="err"></div>
+    </form>
+
+    <div class="msg" id="done" hidden>
+      <h2>Thank you po! ✨</h2>
+      <p id="doneText">We got your answers.</p>
+      <p id="doneRef" hidden>Know someone who needs a deep clean? Send them our page: <a href="https://cleanfreshco.com">cleanfreshco.com</a> 😊</p>
+    </div>
+
+    <div class="msg" id="bad" hidden>
+      <h2>This link doesn't work</h2>
+      <p>Please message us on <a href="https://m.me/522847734243823">Messenger</a> and we'll send you the right one.</p>
+    </div>
+  </div>
+</main>
+<footer>Clean Fresh Co. · <a href="faq.html">FAQs</a> · <a href="https://m.me/522847734243823">Message us</a></footer>
+
+<script>
+(function () {
+  var URL_ = "https://qiadtlsdwyhomtvctphc.supabase.co/rest/v1/rpc/";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpYWR0bHNkd3lob210dmN0cGhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyNTQ1MDAsImV4cCI6MjEwMzgzMDUwMH0.MVZRc1_BaCpAJwaBabU9U_xK5X4PUPUiBrtL5LnLkAU";
+  var job = new URLSearchParams(location.search).get("j") || "";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function rpc(name, body) {
+    return fetch(URL_ + name, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function show(id) { ["loading", "form", "done", "bad"].forEach(function (x) { $(x).hidden = x !== id; }); }
+
+  if (!/^[a-z0-9]{6,40}$/i.test(job)) { show("bad"); return; }
+
+  rpc("followup_form_info", { p_job: job }).then(function (info) {
+    if (!info) { show("bad"); return; }
+    if (info.first_name) $("hello").textContent = "Salamat po, " + info.first_name + "! 💙";
+    show("form");
+  }).catch(function () { show("bad"); });
+
+  // Ask for details when the answer isn't a Yes.
+  document.querySelectorAll('input[name="rec"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var low = r.value !== "yes";
+      $("cmtLabel").firstChild.textContent = low ? "What can we do better? " : "Anything we can improve? ";
+    });
+  });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var rec = document.querySelector('input[name="rec"]:checked');
+    var rem = document.querySelector('input[name="rem"]:checked');
+    if (!rec || !rem) { $("err").textContent = "Please answer both questions."; return; }
+    $("err").textContent = ""; $("send").disabled = true; $("send").textContent = "Sending…";
+    var months = rem.value ? Number(rem.value) : null;
+    rpc("submit_followup", { p_job: job, p_recommend: rec.value, p_remind_months: months, p_comment: $("comment").value })
+      .then(function (ok) {
+        if (!ok) throw new Error("rejected");
+        var label = { 3: "3 months", 6: "6 months", 12: "1 year" }[months];
+        $("doneText").textContent = months
+          ? "We'll message you in " + label + " for your next deep cleaning."
+          : "Your feedback goes straight to our team.";
+        $("doneRef").hidden = rec.value !== "yes";
+        show("done");
+      })
+      .catch(function () {
+        $("send").disabled = false; $("send").textContent = "Send";
+        $("err").textContent = "Something went wrong. Please try again, or message us on Messenger.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
