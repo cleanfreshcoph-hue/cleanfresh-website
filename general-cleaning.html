@@ -246,6 +246,26 @@
   .gcs-dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
   .gcs-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#C9CDDB;transition:background 0.2s ease, width 0.2s ease;}
   .gcs-dot.active{background:var(--navy);width:24px;border-radius:6px;}
+
+  /* Homes we've cleaned (swipe row) */
+  #homes .gc-sub{text-align:center;max-width:520px;margin:0 auto 16px;text-wrap:balance;}
+  .hm{position:relative;}
+  .hm-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 10px;}
+  .hm-track::-webkit-scrollbar{display:none;}
+  .hm-slide{flex:0 0 calc((100% - 24px) / 3);margin:0;scroll-snap-align:start;}
+  .hm-slide img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;border-radius:16px;box-shadow:0 10px 24px rgba(18,27,78,0.16);-webkit-user-drag:none;}
+  .hm-slide figcaption{margin-top:8px;font-size:0.9rem;font-weight:600;color:var(--navy);text-align:center;}
+  .hm-arrow{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(10,18,54,0.72);color:#fff;cursor:pointer;}
+  .hm-arrow[disabled]{opacity:0;pointer-events:none;}
+  .hm-arrow svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;}
+  .hm-arrow.prev{left:8px;} .hm-arrow.next{right:8px;}
+  .hm-arrow::after{content:"";position:absolute;inset:-6px;}
+  .hm-hint{display:none;text-align:center;font-size:0.82rem;color:#5C6690;margin-top:4px;}
+  @media (max-width:700px){
+    .hm-slide{flex-basis:78%;scroll-snap-align:center;}
+    .hm-hint{display:block;}
+    .hm-arrow{width:34px;height:34px;}
+  }
   @media (max-width:640px){
     .gcs-frame{border-radius:18px;}
     .gcs-arrow{width:32px;height:32px;} .gcs-arrow.prev{left:8px;} .gcs-arrow.next{right:8px;}
@@ -444,6 +464,27 @@
   </div>
 </section>
 
+<section class="gc-sec" id="homes">
+  <div class="gc-wrap">
+    <span class="gc-kicker">Our work</span>
+    <h2 class="gc-h2">Homes we&rsquo;ve cleaned</h2>
+    <p class="gc-sub">Actual homes, photographed after our cleaning.</p>
+    <div class="hm" data-hm>
+      <div class="hm-track">
+        <figure class="hm-slide"><img src="assets/homes/living-room.jpg" width="1080" height="1080" alt="Living room of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Living room</figcaption></figure>
+        <figure class="hm-slide"><img src="assets/homes/dining.jpg" width="1080" height="1080" alt="Dining area of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Dining area</figcaption></figure>
+        <figure class="hm-slide"><img src="assets/homes/kitchen.jpg" width="1080" height="1080" alt="Kitchen of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Kitchen</figcaption></figure>
+        <figure class="hm-slide"><img src="assets/homes/bedroom.jpg" width="1080" height="1080" alt="Bedroom of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Bedroom</figcaption></figure>
+        <figure class="hm-slide"><img src="assets/homes/hallway.jpg" width="1080" height="1080" alt="Hallway of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Hallway</figcaption></figure>
+        <figure class="hm-slide"><img src="assets/homes/lounge.jpg" width="1080" height="1080" alt="Lounge of a large home after our cleaning" loading="lazy" draggable="false"><figcaption>Lounge</figcaption></figure>
+      </div>
+      <button type="button" class="hm-arrow prev" aria-label="Previous photo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="hm-arrow next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hm-hint">Swipe to see more &rarr;</p>
+  </div>
+</section>
+
 <section class="gc-sec" id="inclusions">
   <div class="gc-wrap">
     <span class="gc-kicker">What to expect</span>
@@ -639,6 +680,25 @@
       new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: 0.5 }).observe(box);
     }
     window.addEventListener('resize', () => track.scrollTo({ left: idx * track.clientWidth }));
+  })();
+
+  /* Homes we've cleaned: arrows */
+  (function(){
+    const box = document.querySelector('[data-hm]');
+    if (!box) return;
+    const track = box.querySelector('.hm-track');
+    const prev = box.querySelector('.hm-arrow.prev');
+    const next = box.querySelector('.hm-arrow.next');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = () => track.querySelector('.hm-slide').getBoundingClientRect().width + 12;
+    const sync = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    window.addEventListener('resize', sync); sync();
   })();
 
   /* Share to Facebook Messenger */
