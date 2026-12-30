@@ -323,6 +323,12 @@
     .hero-feel{order:3;text-align:center;margin:4px auto 18px;}
     .hero-ctas{order:4;margin-top:0;}
   }
+  /* Savings hero on phones: centered, big number as wide as the photo, tagline on one line */
+  @media (max-width:1000px){
+    .hero h1{text-align:center;align-self:stretch;}
+    .hero h1 .h1-big{display:block;font-size:var(--h1big,13.4vw);line-height:1.02;white-space:nowrap;}
+    .hero h1 em{display:block;white-space:nowrap;font-size:var(--h1tag,7.2vw);margin-top:6px;}
+  }
   @media (max-width:640px){ .reply-note{text-align:center;} .call-link{flex-basis:100%;justify-content:center;} }
 
   /* Christmas countdown (shown only Dec 1 earlier through Dec 25, Manila time) */
@@ -418,7 +424,7 @@
   <div class="wrap hero-grid">
     <div>
       <p class="xmas-count" id="xmasCount" hidden><b id="xmasDays">0</b> <span id="xmasLabel">days until Christmas</span></p>
-      <h1>Save ₱16,700. <em>Don&rsquo;t replace it, <span class="nowrap">restore it.</span></em></h1>
+      <h1><span class="h1-big">Save ₱16,700.</span> <em>Don&rsquo;t replace it, <span class="nowrap">restore it.</span></em></h1>
       <p class="hero-feel">Deep-clean your 2-seater for ₱1,300.<span>A new one costs ₱18,000.</span></p>
       <div class="hero-ctas">
         <a href="https://m.me/522847734243823" target="_blank" rel="noopener" class="btn btn-gold">Send a photo, get your price</a>
