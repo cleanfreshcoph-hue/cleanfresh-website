@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor login | Clean Fresh Co.</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121B4E;--surface:#1B2670;--surface2:#24318A;--ink:#fff;--muted:#C5CAEA;--border:#34419A;--sky:#8FD6EC;--gold:#FFD639;--on:#0A1236;--green:#5EE0A0;--red:#F4A28C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:'Baloo 2',Inter,sans-serif;line-height:1.15;margin:0}
+button,input,select{font:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+.gold{background:var(--gold);color:var(--on);border:0;border-radius:8px;padding:10px 18px;font-weight:700}
+.line{background:transparent;color:var(--sky);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.head h1{font-size:26px;font-weight:800}
+#login{max-width:340px;margin:32px auto 0;text-align:center}
+#login h1{font-size:32px}
+.dots{display:flex;justify-content:center;gap:14px;margin:18px 0 8px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--sky)}.dots i.on{background:var(--gold);border-color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.keys button{background:var(--surface);border:1px solid var(--border);color:#fff;border-radius:12px;min-height:60px;font-size:22px;font-weight:600}
+.keys button:last-child,.keys button:nth-child(10){font-size:15px;color:var(--sky)}
+.err{color:var(--red);min-height:24px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tile .num{font-size:28px;font-weight:700;margin:4px 0}
+.tile.hi{background:var(--gold);color:var(--on);border-color:var(--gold)}.tile.hi .muted{color:var(--on)}
+.prog{height:20px;border-radius:10px;background:var(--on);overflow:hidden;margin:14px 0 8px}.prog i{display:block;height:100%;background:var(--gold)}
+.split{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pay{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--border);flex-wrap:wrap}
+.card h2+.pay,#ownPays{margin-top:12px}
+.pay>div{flex:1 1 180px}.pay .num{font-size:22px;font-weight:700}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:#5ee0a02b;color:var(--green)}.tag.no{background:#f4a28c2b;color:var(--red)}
+.tag.up{background:#8fd6ec2b;color:var(--sky)}
+.empty{border:1px dashed var(--border);border-radius:12px;padding:24px;text-align:center;color:var(--muted);margin-top:14px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pick button{background:var(--surface);color:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}
+.pick button[aria-pressed=true]{border:2px solid var(--gold)}.pick b,.pick span{display:block}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+label{font-size:14px;font-weight:600;color:var(--muted)}
+input,select{display:block;width:100%;margin-top:4px;min-height:44px;padding:9px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:#fff;font-size:16px}
+.full{grid-column:1/-1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--on);font-weight:700;padding:12px 20px;border-radius:10px;z-index:9;width:max-content;max-width:90vw}
+dialog{background:var(--surface);color:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;width:min(460px,92vw)}dialog::backdrop{background:#050a23c0}
+dialog img{width:100%;border-radius:8px;display:block}.ph{background:var(--on);border:2px dashed var(--border);border-radius:10px;padding:50px 16px;text-align:center}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{padding:14px}.tile .num{font-size:23px}}
+@media(max-width:480px){.pick,form{grid-template-columns:1fr}}
+#wm{position:fixed;inset:0;z-index:5;pointer-events:none;background-repeat:repeat}
+#cover{position:fixed;inset:0;z-index:20;background:var(--on);display:grid;place-items:center;text-align:center;cursor:pointer}
+#dash,#proofBody{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#proofBody{position:relative}#proofBody::after{content:"";position:absolute;inset:0;background:var(--wm);pointer-events:none}
+body.gate{background:linear-gradient(#0a1236cc,#121b4ef2 75%),url(/assets/investors/cinema.jpg) center 30%/cover fixed}
+#login img{width:210px;height:auto;display:block;margin:0 auto 14px}#login{margin-top:10px}#login h1{font-size:28px}
+body.gate .keys button{background:#1b2670d9;backdrop-filter:blur(6px)}.keys button:active{background:var(--gold);color:var(--on)}
+.who{display:flex;align-items:center;gap:14px}.who img{width:84px;height:auto}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;border-radius:20px;overflow:hidden;margin-bottom:16px;background:var(--gold);color:var(--on);box-shadow:0 18px 44px #0a123680}
+.hero>div{padding:28px}.hero .big{font-size:clamp(52px,11vw,84px);font-weight:800;line-height:1;margin:8px 0 12px}
+.chip{display:inline-block;background:var(--on);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700}
+.grow{background:linear-gradient(160deg,#2c5fc4,#2340a3);color:#fff;display:flex;flex-direction:column}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;min-height:190px;margin-top:10px;text-align:center}
+.cols>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.cols b{font-family:'Baloo 2',Inter,sans-serif;font-size:21px}
+.col{border-radius:10px 10px 0 0;background:linear-gradient(#1a2a78,#0a1236);transform-origin:bottom;animation:up .8s cubic-bezier(.2,.8,.2,1)}.col.add{background:var(--gold);color:var(--on);font-weight:700;font-size:14px;display:grid;place-items:center;min-height:30px}.add+.col{border-radius:0}
+@keyframes up{from{transform:scaleY(0)}}
+.road{display:flex;margin-top:22px;overflow-x:auto;padding:4px 0}.stop{flex:1 0 96px;position:relative;text-align:center;padding-top:36px}
+.stop::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:6px;background:linear-gradient(90deg,var(--gold) var(--f,0%),var(--on) var(--f,0%))}.stop:first-child::before{display:none}
+.stop i{position:absolute;top:0;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:4px solid var(--sky)}.stop.done i{background:var(--gold);border-color:var(--gold)}.stop.next i{border-color:var(--gold);box-shadow:0 0 0 6px #ffd63933}
+.stop i{z-index:1}#dash .head{flex-wrap:nowrap}#dash .head .line{flex:none}
+@media(max-width:420px){.who{gap:10px}.who h1{font-size:21px}.who img{width:58px}}
+.stop b,.stop span{display:block}
+.purpose{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}.purpose>div{padding:24px;align-self:center}.purpose p{font-size:18px;margin:10px 0 0}.purpose figure{margin:0;position:relative;min-height:230px;background:url(/assets/investors/cinema.jpg) center 62%/cover}.purpose figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 10px;font-size:14px;background:linear-gradient(transparent,#0a1236e6)}
+.mini{height:8px;border-radius:9px;background:var(--on);overflow:hidden;margin-top:8px}.mini i{display:block;height:100%;background:var(--sky)}
+@media(max-width:700px){.hero,.purpose{grid-template-columns:1fr}.hero>div{padding:22px}.who img{width:68px}}
+@media print{body *{display:none!important}body::before{content:"Printing is turned off for this page."}}
+details summary{cursor:pointer;color:var(--sky);font-weight:600;padding:14px 0;border-top:1px solid var(--border)}
+.busy{opacity:.55;pointer-events:none}
+</style></head><body>
+<main class="wrap">
+<section id="investor">
+ <div id="login"><img src="/assets/investors/logo.png" alt="Clean Fresh Co. Deep Cleaning Services"><h1>Welcome back</h1><p class="muted" style="margin:4px 0 0">Enter your 4-digit PIN</p>
+ <div class="dots" id="dots" aria-hidden="true"></div><div class="err" id="err" role="status"></div><div class="keys" id="keys"></div>
+ </div>
+ <div id="dash" hidden></div>
+</section>
+<section id="owner" hidden>
+ <div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>Investors</h1><div class="muted small">Owner view. Only your PIN opens this.</div></div></div><button class="line" id="ownOut">Log out</button></div>
+ <p class="small" id="warn" hidden style="color:var(--gold);margin:0 0 14px"></p>
+ <div class="tiles" id="sum"></div>
+ <div class="pick" id="pick"></div>
+ <p style="margin:0 0 16px"><button class="line" id="viewAs"></button></p>
+ <div class="card"><h2>Record a payment</h2><form id="payForm">
+  <label class="full">Payment for<select id="pFor" required></select></label>
+  <label>Amount (₱)<input id="pAmt" type="number" min="0.01" step="0.01" required></label>
+  <label>Date sent<input id="pDate" type="date" required></label>
+  <label>Sent through<select id="pVia"><option>GCash</option><option>Bank transfer</option><option>Cash</option></select></label>
+  <label>Reference no. (optional)<input id="pRef" maxlength="60"></label>
+  <label class="full">Proof of payment (photo, screenshot or PDF). Cover your account number and balance first.<input id="pFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label>
+  <button class="gold full" id="pSave">Save payment</button></form></div>
+ <div class="card"><h2>Payment schedule</h2><div id="ownPays"></div></div>
+ <div class="card"><h2>Investment details</h2><form id="termForm">
+  <label>Name shown<input id="tName" required maxlength="40"></label>
+  <label>Amount invested (₱)<input id="tInv" type="number" min="1" step="0.01" required></label>
+  <label>Date invested<input id="tStart" type="date" required></label>
+  <label>What the payouts are<select id="tMode"><option value="income">Income, investment returned at the end</option><option value="capital">Pays back the investment</option></select></label>
+  <label id="lRate">Monthly income (%)<input id="tRate" type="number" min="0" step="0.001"></label>
+  <label id="lFix">Monthly payout (₱)<input id="tFix" type="number" min="0" step="0.01"></label>
+  <label>Number of months<input id="tMon" type="number" min="1" max="120" required></label>
+  <label>First payment date<input id="tFirst" type="date" required></label>
+  <label id="lLump">Months covered by first payment<input id="tLump" type="number" min="1" max="120" required></label>
+  <label class="full">Use of funds (optional)<input id="tUse" maxlength="160"></label>
+  <button class="gold">Save details</button><button type="button" class="line" id="access"></button></form></div>
+ <div class="card"><h2>Change a PIN</h2><form id="pinForm">
+  <label>Whose PIN<select id="nWho"></select></label>
+  <label>New 4-digit PIN<input id="nPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
+  <button class="gold full">Change PIN</button></form></div>
+</section>
+</main>
+<input type="file" id="addFile" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+<div id="wm" aria-hidden="true" hidden></div>
+<div id="cover" hidden><div><h2>Hidden for privacy</h2><p class="muted">Tap to continue</p></div></div>
+<dialog id="proof"><div class="split" style="align-items:center;margin-bottom:14px"><h2>Proof of payment</h2><button class="line" id="closeProof">Close</button></div><div id="proofBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+const API='https://qiadtlsdwyhomtvctphc.supabase.co/rest/v1/rpc/',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpYWR0bHNkd3lob210dmN0cGhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyNTQ1MDAsImV4cCI6MjEwMzgzMDUwMH0.MVZRc1_BaCpAJwaBabU9U_xK5X4PUPUiBrtL5LnLkAU';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{maximumFractionDigits:2});
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>D(s).toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addM=(s,n)=>{const a=D(s),t=new Date(a.getFullYear(),a.getMonth()+n,1),l=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(a.getDate(),l));return iso(t)};
+const r2=n=>Math.round(n*100)/100,sum=l=>r2(l.reduce((a,b)=>a+b,0));
+let S=null,token='',role=null,sel=0,viewing=false,pin='',busy=false,idle,tt;
+
+async function rpc(fn,args={}){
+ let res;try{res=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})}catch{throw Error('No connection. Check your internet and try again.')}
+ if(!res.ok)throw Error('Something went wrong. Please try again.');
+ const t=await res.text(),j=t?JSON.parse(t):{};
+ if(j&&j.error=='session'){logout('Your session ended. Please log in again.');throw Error('')}
+ return j}
+const toast=t=>{if(!t)return;$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)};
+async function act(el,f){if(busy)return;busy=true;el.classList.add('busy');try{await f()}catch(e){toast(e.message)}finally{busy=false;el.classList.remove('busy')}}
+
+/* Figures */
+const isCap=v=>v.mode=='capital',inc=v=>isCap(v)?v.fix:v.fix||r2(v.amt*v.rate/100);
+const sched=v=>{if(!v.mon||!v.first||!inc(v))return[];const l=[];
+ if(isCap(v)){let left=v.amt;for(let i=0;i<v.mon&&left>0;i++){const a=Math.min(inc(v),left);left=r2(left-a);l.push({k:String(i),t:'Payout '+(i+1)+' of '+v.mon,a,d:addM(v.first,i)})}
+  if(left>0)l.push({k:'cap',t:'Remaining investment',a:left,d:addM(v.first,v.mon-1)});return l}
+ const c=Math.min(v.lump||1,v.mon);l.push({k:'0',t:c>1?(c==2?'Months 1 and 2 income':`Months 1 to ${c} income`):'Month 1 income',a:r2(inc(v)*c),d:v.first});
+ for(let i=c;i<v.mon;i++)l.push({k:String(i),t:'Month '+(i+1)+' income',a:inc(v),d:addM(v.first,i-c+1)});
+ if(v.cap)l.push({k:'cap',t:'Return of investment',a:v.amt,d:addM(v.first,v.mon-c)});return l};
+const total=v=>sum(sched(v).map(x=>x.a)),paid=v=>sum(Object.values(v.pays).map(p=>p.a)),due=v=>sched(v).filter(x=>!v.pays[x.k]);
+const age=s=>{const a=D(s),b=D(iso(new Date()));if(a>b)return'Not started';let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(D(addM(s,m))>b)m--;const d=Math.round((b-D(addM(s,m)))/864e5),y=Math.floor(m/12),q=m%12,w=(x,u)=>x+' '+u+(x==1?'':'s');return[y&&w(y,'yr'),q&&w(q,'mo'),(d||!m)&&w(d,'day')].filter(Boolean).join(' ')};
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+
+const row=(v,x,own)=>{const p=v.pays[x.k],late=!p&&x.d<iso(new Date());
+ return `<div class="pay"><div><div class="num">${peso(p?p.a:x.a)}</div><div><b>${x.t}</b></div><div class="small muted">${p?`Paid ${fmt(p.d)} · ${esc(p.v)}${p.r?' · Ref '+esc(p.r):''}`:'Due '+fmt(x.d)}</div></div><span class="tag ${p?'':late?'no':'up'}">${p?(p.f?'Paid, proof uploaded':'Paid, no proof yet'):late?'Past due':'Upcoming'}</span>${p&&p.f?`<button class="line" data-proof="${Number(p.id)}">View proof</button>`:''}${own&&p?`<button class="line" data-add="${Number(p.id)}">${p.f?'Replace proof':'Add proof'}</button><button class="line" data-del="${Number(p.id)}">Remove</button>`:''}</div>`};
+const rows=(v,own)=>{const l=sched(v);if(!l.length)return'<div class="empty">Payout terms are being finalized. The schedule will appear here.</div>';
+ const ni=l.findIndex(x=>!v.pays[x.k]),cutAt=l.length<=6?l.length:Math.max(0,ni)+3;
+ return l.slice(0,cutAt).map(x=>row(v,x,own)).join('')+(l.length>cutAt?`<details><summary>Show the other ${l.length-cutAt} payments</summary>${l.slice(cutAt).map(x=>row(v,x,own)).join('')}</details>`:'')};
+
+/* Investor page */
+function dash(){const v=S.inv[viewing?sel:0],l=sched(v),T=total(v),p=paid(v),cm=isCap(v),today=iso(new Date()),nx=due(v),n=nx[0],na=n?sum(nx.filter(x=>x.d==n.d).map(x=>x.a)):0,pc=T?Math.min(100,Math.round(p/T*100)):0;
+ const head=`<div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>Hi, ${esc(v.name)}</h1><div class="muted small">Investor account</div></div></div><button class="line" id="out">${viewing?'Back to owner view':'Log out'}</button></div>`;
+ const use=v.use?`<div class="card purpose"><div><h2>Use of funds</h2><p>${esc(v.use)}</p></div><figure><figcaption>A cinema cleaned by our team</figcaption></figure></div>`:'';
+ if(!T){$('dash').innerHTML=head+`<div class="hero"><div><b>Your investment</b><div class="num big">${peso(v.amt)}</div><span class="chip">Since ${fmt(v.start)}</span></div><div class="grow" style="justify-content:center"><b>Investment age</b><div class="num" style="font-size:34px;font-weight:700;margin-top:6px">${age(v.start)}</div></div></div>${use}<div class="card"><h2>Payout schedule</h2>${rows(v)}</div>`;return}
+ const days=n?Math.round((D(n.d)-D(today))/864e5):0,when=!n?'Received in full':days<0?'Past due since '+fmt(n.d):days==0?'Due today':`${fmt(n.d)} · ${days} day${days==1?'':'s'} to go`;
+ const end=l[l.length-1].d,el=Math.max(0,Math.min(100,Math.round((D(today)-D(v.start))/(D(end)-D(v.start))*100)));
+ const g=[];for(const x of l){const q=g.find(y=>y.d==x.d),ok=!!v.pays[x.k];if(q){q.a=r2(q.a+x.a);q.ok=q.ok&&ok}else g.push({d:x.d,a:x.a,ok})}
+ const st=[{d:v.start,a:v.amt,ok:true,t:'You invested'},...g],ni=st.findIndex(x=>!x.ok);let show=st.map((x,k)=>k);
+ if(st.length>5){const c=ni<0?st.length-1:ni;show=[...new Set([c-1,c,c+1,c+2,st.length-1].filter(k=>k>=0&&k<st.length))]}
+ const road=show.map((k,z)=>{const x=st[k];let f=0;if(z){const a=D(st[show[z-1]].d),b=D(x.d);f=x.ok?100:Math.max(0,Math.min(100,(D(today)-a)/(b-a)*100))}
+  return `<div class="stop ${x.ok?'done':k==ni?'next':''}" style="--f:${f}%"><i></i><b>${peso(x.a)}</b><span class="small muted">${x.t||(x.ok?'Paid':k==ni?'Next payout':k==st.length-1?'Final payout':'Payout')}</span><span class="small muted">${fmt(x.d)}</span></div>`}).join('');
+ const I=r2(T-(v.cap?v.amt:0)),H=150,h=x=>Math.round(x/Math.max(v.amt,T)*H);
+ const right=cm?`<div class="grow" style="justify-content:center"><b>Investment to be returned</b><div class="num" style="font-size:44px;font-weight:800;margin:6px 0 4px">${peso(T)}</div><span>Target: ${fmt(end)}</span><div class="prog" style="margin:18px 0 8px"><i style="width:${pc}%"></i></div><span class="small">${peso(p)} returned, ${peso(Math.max(0,T-p))} to go</span></div>`
+  :`<div class="grow"><b>Total to expect: ${peso(T)}</b><div class="cols"><div><b>${peso(v.amt)}</b><div class="col" style="height:${h(v.amt)}px"></div></div><div><b>${peso(T)}</b><div class="col add" style="height:${h(I)}px">+${peso(I)}</div>${v.cap?`<div class="col" style="height:${h(v.amt)}px"></div>`:''}</div></div><div class="cols small" style="min-height:0;flex:none;margin-top:8px"><span>You put in</span><span>You get back</span></div></div>`;
+ const fd=D(v.first),eom=fd.getDate()==new Date(fd.getFullYear(),fd.getMonth()+1,0).getDate(),day=ord(fd.getDate())+' of the month';
+ $('dash').innerHTML=head+`<div class="hero"><div><b>${n?'Your next payout':'All payouts complete'}</b><div class="num big" data-n="${n?na:p}">${peso(n?na:p)}</div><span class="chip">${when}</span><p style="margin:16px 0 0">${n?nx.filter(x=>x.d==n.d).map(x=>x.t).join(' + '):'Thank you for your trust.'}</p></div>${right}</div>
+ <div class="tiles"><div class="tile"><div class="small muted">Your investment</div><div class="num" data-n="${v.amt}">${peso(v.amt)}</div><div class="small muted">Since ${fmt(v.start)}</div></div>
+ <div class="tile"><div class="small muted">Investment age</div><div class="num">${age(v.start)}</div><div class="small muted">${el}% of the way to ${fmt(end)}</div><div class="mini"><i style="width:${el}%"></i></div></div>
+ <div class="tile"><div class="small muted">${cm?'Monthly payout':'Monthly income'}</div><div class="num" data-n="${inc(v)}">${peso(inc(v))}</div><div class="small muted">${cm||v.fix?'':Number(v.rate)+'%, '}${eom?'End of the month':(cm||v.fix?'Every ':'every ')+day}</div></div>
+ <div class="tile"><div class="small muted">Received so far</div><div class="num" data-n="${p}">${peso(p)}</div><div class="small muted">${peso(Math.max(0,T-p))} still to receive</div><div class="mini"><i style="width:${pc}%"></i></div></div></div>
+ <div class="card"><h2>Payout schedule</h2><div class="road">${road}</div></div>${use}
+ <div class="card"><h2>Payments and proof</h2>${rows(v)}</div>`;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('dash').querySelectorAll('[data-n]').forEach(e=>{const z=+e.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/800));e.textContent=peso(k<1?Math.round(z*(1-(1-k)**3)):z);if(k<1&&e.isConnected)requestAnimationFrame(f)})(t0)})}
+
+/* Owner page */
+function owner(){const v=S.inv[sel],all=S.inv.flatMap(due),nd=all.map(q=>q.d).sort()[0];
+ $('warn').hidden=!S.wrong;$('warn').textContent=S.wrong+' wrong PIN '+(S.wrong==1?'try':'tries')+' in the last 24 hours.';
+ $('sum').innerHTML=[['Total invested',sum(S.inv.map(x=>x.amt)),S.inv.length+' investors'],['Paid out',sum(S.inv.map(paid)),'All payments so far'],['Still to pay',sum(all.map(q=>q.a)),'Payouts and returns'],['Next due',sum(all.filter(q=>q.d==nd).map(q=>q.a)),nd?fmt(nd):'Nothing due']].map((t,i)=>`<div class="tile ${i==3?'hi':''}"><div class="small muted">${t[0]}</div><div class="num">${peso(t[1])}</div><div class="small muted">${t[2]}</div></div>`).join('');
+ $('pick').innerHTML=S.inv.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==sel}"><b>${esc(x.name)}</b><span class="small muted">${peso(x.amt)} invested</span><span class="small muted">${peso(paid(x))} paid of ${peso(total(x))}</span>${x.on?'':'<span class="tag no" style="width:max-content">Access off</span>'}</button>`).join('');
+ if(!$('pDate').value)$('pDate').value=iso(new Date());$('viewAs').textContent='See what '+v.name+' sees';$('ownPays').innerHTML=rows(v,1);
+ const o=due(v);$('pFor').innerHTML=o.map(x=>`<option value="${x.k}">${x.t}, due ${fmt(x.d)}</option>`).join('')||'<option value="">All payments made</option>';$('pSave').disabled=!o.length;fillAmt();
+ for(const[i,x]of Object.entries({tName:v.name,tInv:v.amt,tStart:v.start,tMode:v.mode,tRate:v.rate||'',tFix:v.fix||'',tMon:v.mon||'',tFirst:v.first,tLump:v.lump,tUse:v.use}))$(i).value=x;modeUI();
+ $('access').textContent=v.on?'Turn off access':'Turn on access';
+ const w=$('nWho').value;$('nWho').innerHTML=S.inv.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'<option value="me">My owner PIN</option>';if(w)$('nWho').value=w}
+function fillAmt(){const x=sched(S.inv[sel]).find(x=>x.k==$('pFor').value);$('pAmt').value=x?x.a:''}
+function modeUI(){const c=$('tMode').value=='capital';$('lRate').hidden=c;$('lFix').hidden=!c;$('lLump').hidden=c;$('tRate').required=!c;$('tFix').required=c}
+async function load(){const j=await rpc('inv_data',{p_token:token});S=j;role=j.role;if(sel>=S.inv.length)sel=0}
+function show(){const o=role=='owner'&&!viewing;document.body.classList.toggle('gate',!role);$('owner').hidden=!o;$('investor').hidden=o;$('login').hidden=!!role;$('dash').hidden=!role||o;
+ if(o)owner();else if(role)dash();mark();scrollTo(0,0)}
+function logout(msg){if(token)fetch(API+'inv_logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token}),keepalive:true}).catch(()=>{});
+ token='';role=S=null;viewing=false;sel=0;pin='';clearTimeout(idle);if($('proof').open)$('proof').close();$('cover').hidden=true;$('dash').innerHTML='';for(const i of['pick','sum','ownPays','pFor','nWho'])$(i).innerHTML='';for(const f of document.forms)f.reset();dots();show();$('err').textContent=msg||''}
+
+/* Login */
+function dots(){$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pin.length?'on':''}"></i>`).join('')}
+async function key(k){if(busy)return;if(k=='Clear')pin='';else if(k=='Delete')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;$('err').textContent='';dots();
+ if(pin.length<4)return;const p=pin;pin='';$('err').textContent='Checking…';
+ await act($('keys'),async()=>{let j;try{j=await rpc('inv_login',{p_pin:p})}catch(e){$('err').textContent=e.message;return}
+  if(j.token){token=j.token;try{await load()}catch(e){$('err').textContent=e.message;return}$('err').textContent='';wake();show()}
+  else $('err').textContent={locked:'Too many wrong tries. Try again in 15 minutes.',locked_day:'Login is locked for today. Please contact Clean Fresh Co.',off:'Access is off. Please contact Clean Fresh Co.'}[j.error]||(j.left>0?`Wrong PIN. ${j.left} ${j.left==1?'try':'tries'} left.`:'Too many wrong tries. Locked for 15 minutes.')});dots()}
+
+/* Privacy */
+function mark(){const on=role&&(role!='owner'||viewing);$('wm').hidden=!on;if(!on){document.body.style.removeProperty('--wm');return}
+ const v=S.inv[viewing?sel:0],t=esc(v.name)+' · '+new Date().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}),u='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="330" height="170"><text x="165" y="90" text-anchor="middle" transform="rotate(-22 165 85)" font-family="sans-serif" font-size="14" fill="#fff" fill-opacity=".17" stroke="#000" stroke-opacity=".12" stroke-width=".4">${t}</text></svg>`).replace(/'/g,'%27')+'")';
+ document.body.style.setProperty('--wm',u);$('wm').style.backgroundImage=u}
+const cover=()=>{if(role=='investor'){if($('proof').open)$('proof').close();$('cover').hidden=false}};
+const wake=()=>{clearTimeout(idle);if(role)idle=setTimeout(()=>logout('Logged out after 5 minutes of no activity.'),3e5)};
+
+/* Proof files: photos are shrunk before upload */
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+async function prep(f){if(!f)return{p_proof:'',p_type:''};
+ if(f.type=='application/pdf'){if(f.size>5242880)throw Error('That PDF is over 5 MB. Use a smaller file or a screenshot.');return{p_proof:await b64(f),p_type:f.type}}
+ let m;try{m=await createImageBitmap(f)}catch{throw Error('That file cannot be read. Use a JPG, PNG or PDF.')}
+ const k=Math.min(1,1800/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);
+ return{p_proof:await b64(await new Promise(r=>c.toBlob(r,'image/jpeg',.86))),p_type:'image/jpeg'}}
+async function proof(id){const j=await rpc('inv_proof',{p_token:token,p_payment:id});if(j.error)throw Error('That proof is not available.');
+ const bin=atob(j.data.replace(/\s/g,'')),u8=Uint8Array.from(bin,c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([u8],{type:j.type})),b=$('proofBody');b.textContent='';
+ if(j.type=='application/pdf'){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='gold';a.style.cssText='display:block;text-align:center;text-decoration:none;position:relative;z-index:1';a.textContent='Open PDF';b.append(a)}
+ else{const m=new Image();m.src=url;m.alt='Proof of payment';b.append(m)}
+ $('proof').onclose=()=>{URL.revokeObjectURL(url);b.textContent=''};$('proof').showModal()}
+const clickProof=e=>{const b=e.target.closest('[data-proof]');if(b)act(b,()=>proof(+b.dataset.proof))};
+
+/* Events */
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'].map(k=>`<button>${k}</button>`).join('');
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};
+addEventListener('keydown',e=>{if(role||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);if(e.key=='Backspace')key('Delete')});
+$('dash').onclick=e=>{if(e.target.id=='out'){if(viewing){viewing=false;show()}else logout();return}clickProof(e)};
+$('ownOut').onclick=()=>logout();$('viewAs').onclick=()=>{viewing=true;show()};
+$('pick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;owner()}};
+$('pFor').onchange=fillAmt;$('tMode').onchange=modeUI;
+let addId=0;
+$('ownPays').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.proof)return clickProof(e);
+ if(b.dataset.add){addId=+b.dataset.add;$('addFile').value='';$('addFile').click();return}
+ if(b.textContent=='Remove'){b.textContent='Tap again to remove';return}
+ act(b,async()=>{await rpc('inv_delete_payment',{p_token:token,p_payment:+b.dataset.del});await load();owner();toast('Payment removed')})};
+$('addFile').onchange=()=>act($('ownPays'),async()=>{const f=$('addFile').files[0];if(!f)return;const j=await rpc('inv_add_proof',{p_token:token,p_payment:addId,...await prep(f)});if(!j.ok)throw Error('The proof was not saved. Please try again.');await load();owner();toast('Proof uploaded')});
+$('payForm').onsubmit=e=>{e.preventDefault();const v=S.inv[sel];act(e.target,async()=>{const j=await rpc('inv_save_payment',{p_token:token,p_investor:v.id,p_slot:$('pFor').value,p_amount:+$('pAmt').value,p_date:$('pDate').value,p_method:$('pVia').value,p_ref:$('pRef').value.trim(),...await prep($('pFile').files[0])});
+ if(j.error=='exists')throw Error('That payment is already recorded.');e.target.reset();$('pDate').value=iso(new Date());await load();owner();toast('Saved. '+v.name+' can now see it.')})};
+$('termForm').onsubmit=e=>{e.preventDefault();const v=S.inv[sel],c=$('tMode').value=='capital';act(e.target,async()=>{
+ const t={name:$('tName').value.trim(),amt:+$('tInv').value,start:$('tStart').value,mode:$('tMode').value,rate:c?0:+$('tRate').value,fix:c?+$('tFix').value:0,mon:+$('tMon').value,first:$('tFirst').value,lump:c?1:+$('tLump').value,cap:true,use:$('tUse').value.trim()};
+ const ks=new Set(sched({...v,...t}).map(x=>x.k));if(Object.keys(v.pays).some(k=>!ks.has(k)))throw Error('Not saved: a recorded payment would drop out of this schedule.');
+ const j=await rpc('inv_save_terms',{p_token:token,p_investor:v.id,p_terms:t});if(!j.ok)throw Error('Not saved. Please try again.');await load();owner();toast('Details saved')})};
+$('access').onclick=e=>{const v=S.inv[sel];act(e.target,async()=>{await rpc('inv_set_access',{p_token:token,p_investor:v.id,p_on:!v.on});await load();owner();toast(v.on?'Access is off':'Access is on')})};
+$('pinForm').onsubmit=e=>{e.preventDefault();const w=$('nWho').value;act(e.target,async()=>{const j=await rpc('inv_set_pin',{p_token:token,p_investor:w=='me'?null:+w,p_pin:$('nPin').value});
+ if(j.error)throw Error(j.error=='used'?'That PIN is already used. Pick another.':'Use exactly 4 digits.');$('nPin').value='';toast('PIN changed')})};
+$('closeProof').onclick=()=>$('proof').close();$('cover').onclick=()=>$('cover').hidden=true;
+addEventListener('blur',cover);document.addEventListener('visibilitychange',()=>document.hidden&&cover());
+for(const k of['pointerdown','keydown','scroll'])addEventListener(k,wake,{passive:true});
+$('dash').oncontextmenu=$('proofBody').oncontextmenu=e=>e.preventDefault();
+$('pDate').value=iso(new Date());dots();show();
+}
+</script></body></html>
