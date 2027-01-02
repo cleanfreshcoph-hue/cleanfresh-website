@@ -55,7 +55,7 @@ dialog img{width:100%;border-radius:8px;display:block}.ph{background:var(--on);b
 #wm{position:fixed;inset:0;z-index:5;pointer-events:none;background-repeat:repeat}
 #cover{position:fixed;inset:0;z-index:20;background:var(--on);display:grid;place-items:center;text-align:center;cursor:pointer}
 #dash,#proofBody{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#proofBody{position:relative}#proofBody::after{content:"";position:absolute;inset:0;background:var(--wm);pointer-events:none}
-body.gate{background:linear-gradient(#0a1236cc,#121b4ef2 75%),url(/assets/investors/cinema.jpg) center 30%/cover fixed}
+body.gate{min-height:100vh;background:linear-gradient(#0a1236cc,#121b4ef2 75%) fixed,url(/assets/investors/cinema.jpg) center 30%/cover fixed}
 #login img{width:210px;height:auto;display:block;margin:0 auto 14px}#login{margin-top:10px}#login h1{font-size:28px}
 body.gate .keys button{background:#1b2670d9;backdrop-filter:blur(6px)}.keys button:active{background:var(--gold);color:var(--on)}
 .who{display:flex;align-items:center;gap:14px}.who img{width:84px;height:auto}
@@ -79,6 +79,16 @@ body.gate .keys button{background:#1b2670d9;backdrop-filter:blur(6px)}.keys butt
 @media print{body *{display:none!important}body::before{content:"Printing is turned off for this page."}}
 details summary{cursor:pointer;color:var(--sky);font-weight:600;padding:14px 0;border-top:1px solid var(--border)}
 .busy{opacity:.55;pointer-events:none}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);margin:-6px 0 18px}.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:600;padding:8px 12px}.tabs button[aria-pressed=true]{color:#fff;border-color:var(--gold)}
+.rvh{border-radius:20px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(#0a123640,#0a1236f2 82%),url(/assets/investors/cinema.jpg) center 64%/cover;margin-bottom:16px}.rvh h2{font-size:30px}.rvh .num{font-size:clamp(84px,19vw,150px);font-weight:800;color:var(--gold);line-height:.9;margin:6px 0 4px}.rvh p{font-size:19px;margin:0}
+.rv p{margin:0}.rv h2{font-size:24px}.rvs{margin:26px 0 14px}
+.vs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.vs>div{border-left:1px solid var(--border);padding-left:16px}.vs>div:first-child{border:0;padding:0}.vs p{font-size:15px}.vs .pair{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}.vs .was{font-size:22px;color:var(--muted)}.vs .num{font-size:44px;font-weight:800;color:var(--gold)}
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,1.2vw,12px);align-items:end;height:220px;margin-top:18px;text-align:center}.mo>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:14px}.mo b{margin-bottom:4px}.mo i{display:block;border-radius:6px 6px 0 0;background:#4A6BD8;transform-origin:bottom;animation:up .7s ease-out}.mo .top i{background:var(--gold)}.mo .top b{color:var(--gold)}.mo span{margin-top:6px;color:var(--muted);font-size:13px}.mo em{font-style:normal}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.proj article{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.proj img{display:block;width:100%;height:190px;object-fit:cover}.proj article>div{padding:18px}.proj .num{font-size:46px;font-weight:800;color:var(--gold)}.proj h3{font-size:20px;margin:2px 0 6px}
+.comm{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center}.comm .num{font-size:96px;font-weight:800;color:var(--gold)}.cr{display:grid;grid-template-columns:150px 1fr 24px;gap:12px;align-items:center;padding:8px 0}.cr i{display:block;height:14px;border-radius:7px;background:var(--gold)}.cr b{text-align:right}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:14px}.cl>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--border)}.cl b,.cl span span{display:block}.cl .d{display:flex;gap:4px;flex:none}.cl .d i{width:9px;height:18px;border-radius:3px;background:var(--gold)}
+.nextyr{display:grid;grid-template-columns:1.2fr 1fr;padding:0;overflow:hidden;background:var(--gold);color:var(--on);border:0}.nextyr>div{padding:26px}.nextyr ul{margin:14px 0 18px;padding-left:20px;font-size:18px;font-weight:600}.nextyr li{margin-bottom:8px}.nextyr figure{margin:0;min-height:260px;background:url(/assets/commercial/team-at-work.jpg) center/cover}
+@media(max-width:700px){.proj,.comm,.nextyr,.cl{grid-template-columns:1fr}.vs{grid-template-columns:1fr 1fr}.vs>div:nth-child(3){border:0;padding:0}.vs .num{font-size:36px}.vs .pair{gap:7px}.vs .was{font-size:19px}.rvh{min-height:340px;padding:22px}.cr{grid-template-columns:128px 1fr 20px}.comm{gap:8px}}@media(max-width:480px){.mo em{display:none}}
 </style></head><body>
 <main class="wrap">
 <section id="investor">
@@ -114,6 +124,7 @@ details summary{cursor:pointer;color:var(--sky);font-weight:600;padding:14px 0;b
   <label id="lLump">Months covered by first payment<input id="tLump" type="number" min="1" max="120" required></label>
   <label class="full">Use of funds (optional)<input id="tUse" maxlength="160"></label>
   <button class="gold">Save details</button><button type="button" class="line" id="access"></button></form></div>
+ <div class="card" id="rvCard" hidden><h2 id="rvTitle"></h2><p class="muted" id="rvState" style="margin:8px 0 14px"></p><button class="gold" id="rvBtn"></button></div>
  <div class="card"><h2>Change a PIN</h2><form id="pinForm">
   <label>Whose PIN<select id="nWho"></select></label>
   <label>New 4-digit PIN<input id="nPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
@@ -135,7 +146,7 @@ const fmt=s=>D(s).toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addM=(s,n)=>{const a=D(s),t=new Date(a.getFullYear(),a.getMonth()+n,1),l=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(a.getDate(),l));return iso(t)};
 const r2=n=>Math.round(n*100)/100,sum=l=>r2(l.reduce((a,b)=>a+b,0));
-let S=null,token='',role=null,sel=0,viewing=false,pin='',busy=false,idle,tt;
+let S=null,tab='money',token='',role=null,sel=0,viewing=false,pin='',busy=false,idle,tt;
 
 async function rpc(fn,args={}){
  let res;try{res=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})}catch{throw Error('No connection. Check your internet and try again.')}
@@ -164,9 +175,21 @@ const rows=(v,own)=>{const l=sched(v);if(!l.length)return'<div class="empty">Pay
  const ni=l.findIndex(x=>!v.pays[x.k]),cutAt=l.length<=6?l.length:Math.max(0,ni)+3;
  return l.slice(0,cutAt).map(x=>row(v,x,own)).join('')+(l.length>cutAt?`<details><summary>Show the other ${l.length-cutAt} payments</summary>${l.slice(cutAt).map(x=>row(v,x,own)).join('')}</details>`:'')};
 
+/* Year in review: all figures and wording come from the server after login */
+const IMG={cinema:'/assets/investors/cinema.jpg',home:'/assets/homes/living-room.jpg',restaurant:'/assets/commercial/restaurant-4.jpg'},MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function review(d){const mx=Math.max(...d.months),cx=Math.max(...d.comm.rows.map(x=>x[1]));
+ return `<div class="rv"><section class="rvh"><h2>${esc(d.year)} in review</h2><div class="num">${+d.total}</div><p>${esc(d.sub)}</p></section>
+ <section class="card"><h2>${esc(d.growTitle)}</h2><div class="vs">${d.grow.map(([t,a,b])=>`<div><div class="pair"><span class="was">${+a}</span><span aria-hidden="true">→</span><span class="num">${+b}</span></div><p class="muted">${esc(t)}</p></div>`).join('')}</div></section>
+ <section class="card"><h2>Jobs completed each month</h2><p class="muted">${esc(d.monthNote)}</p><div class="mo">${d.months.map((v,i)=>`<div class="${v==mx?'top':''}"><b>${+v}</b><i style="height:${v/mx*165}px"></i><span>${MON[i][0]}<em>${MON[i].slice(1)}</em></span></div>`).join('')}</div></section>
+ <h2 class="rvs">Special projects</h2><section class="proj">${d.projects.map(p=>`<article><img src="${IMG[p.img]||IMG.cinema}" alt=""><div><div class="num">${+p.n}</div><h3>${esc(p.t)}</h3><p class="muted">${esc(p.d)}</p></div></article>`).join('')}</section>
+ <section class="card comm"><div><div class="num">${+d.comm.n}</div><h2>${esc(d.comm.t)}</h2><p class="muted" style="margin-top:6px">${esc(d.comm.note)}</p></div><div>${d.comm.rows.map(([t,v])=>`<div class="cr"><span>${esc(t)}</span><i style="width:${v/cx*100}%"></i><b>${+v}</b></div>`).join('')}</div></section>
+ <section class="card"><h2>${esc(d.clients.t)}</h2><p class="muted">${esc(d.clients.note)}</p><div class="cl">${d.clients.rows.map(([t,x,n])=>`<div><span><b>${esc(t)}</b><span class="small muted">${esc(x)}</span></span><span class="d" role="img" aria-label="${+n} cleaning${n>1?'s':''}">${'<i></i>'.repeat(+n)}</span></div>`).join('')}</div></section>
+ <section class="card nextyr"><div><h2>${esc(d.focus.t)}</h2><ul>${d.focus.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small">${esc(d.focus.note)}</p></div><figure role="img" aria-label="Our crew cleaning restaurant seating"></figure></section></div>`}
+
 /* Investor page */
 function dash(){const v=S.inv[viewing?sel:0],l=sched(v),T=total(v),p=paid(v),cm=isCap(v),today=iso(new Date()),nx=due(v),n=nx[0],na=n?sum(nx.filter(x=>x.d==n.d).map(x=>x.a)):0,pc=T?Math.min(100,Math.round(p/T*100)):0;
- const head=`<div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>Hi, ${esc(v.name)}</h1><div class="muted small">Investor account</div></div></div><button class="line" id="out">${viewing?'Back to owner view':'Log out'}</button></div>`;
+ const head=`<div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>Hi, ${esc(v.name)}</h1><div class="muted small">Investor account</div></div></div><button class="line" id="out">${viewing?'Back to owner view':'Log out'}</button></div>`+(S.review?`<div class="tabs"><button data-tab="money" aria-pressed="${tab=='money'}">My investment</button><button data-tab="review" aria-pressed="${tab=='review'}">${esc(S.review.d.year)} in review</button></div>${viewing&&!S.review.on&&tab=='review'?'<p class="small" style="color:var(--gold);margin:0 0 14px">Hidden. Investors cannot see this tab yet.</p>':''}`:'');
+ if(tab=='review'&&S.review){$('dash').innerHTML=head+review(S.review.d);return}
  const use=v.use?`<div class="card purpose"><div><h2>Use of funds</h2><p>${esc(v.use)}</p></div><figure><figcaption>A cinema cleaned by our team</figcaption></figure></div>`:'';
  if(!T){$('dash').innerHTML=head+`<div class="hero"><div><b>Your investment</b><div class="num big">${peso(v.amt)}</div><span class="chip">Since ${fmt(v.start)}</span></div><div class="grow" style="justify-content:center"><b>Investment age</b><div class="num" style="font-size:34px;font-weight:700;margin-top:6px">${age(v.start)}</div></div></div>${use}<div class="card"><h2>Payout schedule</h2>${rows(v)}</div>`;return}
  const days=n?Math.round((D(n.d)-D(today))/864e5):0,when=!n?'Received in full':days<0?'Past due since '+fmt(n.d):days==0?'Due today':`${fmt(n.d)} · ${days} day${days==1?'':'s'} to go`;
@@ -197,6 +220,7 @@ function owner(){const v=S.inv[sel],all=S.inv.flatMap(due),nd=all.map(q=>q.d).so
  if(!$('pDate').value)$('pDate').value=iso(new Date());$('viewAs').textContent='See what '+v.name+' sees';$('ownPays').innerHTML=rows(v,1);
  const o=due(v);$('pFor').innerHTML=o.map(x=>`<option value="${x.k}">${x.t}, due ${fmt(x.d)}</option>`).join('')||'<option value="">All payments made</option>';$('pSave').disabled=!o.length;fillAmt();
  for(const[i,x]of Object.entries({tName:v.name,tInv:v.amt,tStart:v.start,tMode:v.mode,tRate:v.rate||'',tFix:v.fix||'',tMon:v.mon||'',tFirst:v.first,tLump:v.lump,tUse:v.use}))$(i).value=x;modeUI();
+ const R=S.review;$('rvCard').hidden=!R;if(R){$('rvTitle').textContent=R.d.year+' in review';$('rvState').textContent=R.on?'Investors can see this tab now.':'Hidden. Only you can see it, through "See what '+v.name+' sees".';$('rvBtn').textContent=R.on?'Hide from investors':'Show to investors'}
  $('access').textContent=v.on?'Turn off access':'Turn on access';
  const w=$('nWho').value;$('nWho').innerHTML=S.inv.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'<option value="me">My owner PIN</option>';if(w)$('nWho').value=w}
 function fillAmt(){const x=sched(S.inv[sel]).find(x=>x.k==$('pFor').value);$('pAmt').value=x?x.a:''}
@@ -205,7 +229,7 @@ async function load(){const j=await rpc('inv_data',{p_token:token});S=j;role=j.r
 function show(){const o=role=='owner'&&!viewing;document.body.classList.toggle('gate',!role);$('owner').hidden=!o;$('investor').hidden=o;$('login').hidden=!!role;$('dash').hidden=!role||o;
  if(o)owner();else if(role)dash();mark();scrollTo(0,0)}
 function logout(msg){if(token)fetch(API+'inv_logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token}),keepalive:true}).catch(()=>{});
- token='';role=S=null;viewing=false;sel=0;pin='';clearTimeout(idle);if($('proof').open)$('proof').close();$('cover').hidden=true;$('dash').innerHTML='';for(const i of['pick','sum','ownPays','pFor','nWho'])$(i).innerHTML='';for(const f of document.forms)f.reset();dots();show();$('err').textContent=msg||''}
+ token='';tab='money';role=S=null;viewing=false;sel=0;pin='';clearTimeout(idle);if($('proof').open)$('proof').close();$('cover').hidden=true;$('dash').innerHTML='';for(const i of['pick','sum','ownPays','pFor','nWho'])$(i).innerHTML='';for(const f of document.forms)f.reset();dots();show();$('err').textContent=msg||''}
 
 /* Login */
 function dots(){$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pin.length?'on':''}"></i>`).join('')}
@@ -240,7 +264,7 @@ const clickProof=e=>{const b=e.target.closest('[data-proof]');if(b)act(b,()=>pro
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'].map(k=>`<button>${k}</button>`).join('');
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};
 addEventListener('keydown',e=>{if(role||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);if(e.key=='Backspace')key('Delete')});
-$('dash').onclick=e=>{if(e.target.id=='out'){if(viewing){viewing=false;show()}else logout();return}clickProof(e)};
+$('dash').onclick=e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;dash();return}if(e.target.id=='out'){if(viewing){viewing=false;tab='money';show()}else logout();return}clickProof(e)};
 $('ownOut').onclick=()=>logout();$('viewAs').onclick=()=>{viewing=true;show()};
 $('pick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;owner()}};
 $('pFor').onchange=fillAmt;$('tMode').onchange=modeUI;
@@ -257,6 +281,7 @@ $('termForm').onsubmit=e=>{e.preventDefault();const v=S.inv[sel],c=$('tMode').va
  const ks=new Set(sched({...v,...t}).map(x=>x.k));if(Object.keys(v.pays).some(k=>!ks.has(k)))throw Error('Not saved: a recorded payment would drop out of this schedule.');
  const j=await rpc('inv_save_terms',{p_token:token,p_investor:v.id,p_terms:t});if(!j.ok)throw Error('Not saved. Please try again.');await load();owner();toast('Details saved')})};
 $('access').onclick=e=>{const v=S.inv[sel];act(e.target,async()=>{await rpc('inv_set_access',{p_token:token,p_investor:v.id,p_on:!v.on});await load();owner();toast(v.on?'Access is off':'Access is on')})};
+$('rvBtn').onclick=e=>{const on=!S.review.on;act(e.target,async()=>{const j=await rpc('inv_set_review',{p_token:token,p_on:on});if(!j.ok)throw Error('Not saved. Please try again.');await load();owner();toast(on?'Investors can now see it':'Hidden from investors')})};
 $('pinForm').onsubmit=e=>{e.preventDefault();const w=$('nWho').value;act(e.target,async()=>{const j=await rpc('inv_set_pin',{p_token:token,p_investor:w=='me'?null:+w,p_pin:$('nPin').value});
  if(j.error)throw Error(j.error=='used'?'That PIN is already used. Pick another.':'Use exactly 4 digits.');$('nPin').value='';toast('PIN changed')})};
 $('closeProof').onclick=()=>$('proof').close();$('cover').onclick=()=>$('cover').hidden=true;
