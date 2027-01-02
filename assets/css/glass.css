@@ -1,0 +1,43 @@
+/* Glass look: frosted navy on the menu bar, phone Call/Message bar,
+   header pills and music button. Solid fallback where blur isn't supported. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* navy strip behind the menu bar, so it reads navy (not grey) at the very top */
+  body {
+    background-image: linear-gradient(#0A1236, #0A1236);
+    background-repeat: no-repeat;
+    background-size: 100% 96px;
+  }
+  body nav {
+    background: rgba(10, 18, 54, 0.86) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 24px rgba(10, 18, 54, 0.18) !important;
+  }
+  body .mbar {
+    background: rgba(10, 18, 54, 0.82) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  body .mbar .m-call {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  body .hero-actions .pill {
+    background: rgba(255, 255, 255, 0.08) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+  }
+  body .hero-actions .pill:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: var(--gold, #FFD639) !important;
+  }
+  body .cfc-music {
+    background: rgba(10, 18, 54, 0.78) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+}
