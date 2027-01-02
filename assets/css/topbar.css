@@ -1,0 +1,15 @@
+/* Top bar sized to match the home page on every page */
+body nav .wrap { max-width: 1160px; }
+body nav .nav-right .btn { min-height: 42px; padding: 0 20px; font-size: 0.88rem; font-weight: 600; letter-spacing: normal; gap: 8px; border: 1px solid transparent; }
+body nav .nav-toggle { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; }
+@media (min-width: 821px) and (max-width: 900px) {
+  body nav .nav-right .btn { padding: 0 12px; font-size: 0.76rem; }
+}
+@media (max-width: 480px) {
+  body nav .wrap { padding: 0 16px; }
+  body nav .brand img { height: 42px; }
+  body nav .nav-right .btn { padding: 0 14px; font-size: 0.8rem; min-height: 40px; }
+}
+@media (max-width: 360px) {
+  body nav .nav-right .btn { display: none; }
+}
