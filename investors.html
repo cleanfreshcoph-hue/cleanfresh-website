@@ -103,6 +103,127 @@ body:not(.gate)::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .grow .col:not(.add){background:linear-gradient(#8fb0ff,#4A6BD8)}.prog,.mini{background:#0a1236a6}.stop::before{background:linear-gradient(90deg,var(--gold) var(--f,0%),#ffffff2e var(--f,0%))}.stop i{background:#22306f}
 .line{background:#ffffff14;color:#fff;border-color:#ffffff47}input,select{background:#0a123680;border-color:#ffffff38}option{background:#1b2670}dialog{background:#1b2670}
 .mo i{background:linear-gradient(#8fb0ff,#4A6BD8)}
+/* Business Partner offer page */
+.of .top0{border-radius:22px;min-height:min(620px,88vh);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;background:linear-gradient(#0a123630,#0a1236f5 78%),url(/assets/investors/cinema.jpg) center 60%/cover;margin-bottom:16px}
+.of .top0 h1{font-size:clamp(38px,7.4vw,68px);font-weight:800;line-height:1.02;max-width:13ch;text-wrap:balance}
+.of .top0 h1 b{color:var(--gold);font-weight:800}
+.of .top0 p{font-size:19px;max-width:48ch;margin:16px 0 22px}
+.of .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--gold);color:var(--on);font-weight:700;font-size:18px;text-decoration:none;border-radius:12px;padding:12px 26px;width:max-content;max-width:100%}
+.of .card h2{font-size:28px}
+.of .card p{margin:0}
+.of .half{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.of .bars{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;height:250px;text-align:center}
+.of .bars>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.of .bars .num{font-size:30px;font-weight:800;margin-bottom:6px}
+.of .bars i{display:block;border-radius:10px 10px 0 0;background:linear-gradient(#8fb0ff,#4A6BD8);transform-origin:bottom;animation:up .8s ease-out}
+.of .bars .b2 i{background:var(--gold)}
+.of .bars .b2 .num{color:var(--gold)}
+.of .bars span{margin-top:8px;font-size:15px}
+.of .facts{display:grid;gap:18px;margin-top:20px}
+.of .facts div{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center}
+.of .facts .num{font-size:38px;font-weight:800;color:var(--gold);white-space:nowrap}
+.of .eq{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-top:1px solid var(--border);align-items:center}
+.of .eq .num{font-size:26px;font-weight:700}
+.of .eq b{font-size:18px}
+.of .eq p{grid-column:1;color:var(--muted)}
+.of .eq .num{grid-row:1/3;grid-column:2}
+.of .eq.sum b,.of .eq.sum .num{color:var(--gold)}
+.of .deal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.of .deal .num{font-size:38px;font-weight:800;color:var(--gold)}
+.of .deal>div+div{border-left:1px solid var(--border);padding-left:18px}
+.of .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 20px}
+.of .seg button{background:#0a123680;color:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 8px;font-weight:600;line-height:1.3}
+.of .seg button[aria-pressed=true]{background:var(--gold);color:var(--on);border-color:var(--gold)}
+.of .ref{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:10px}
+.of .ref .num{font-size:76px;font-weight:800;color:var(--gold);line-height:1}
+.of .ref h3,.of .perk h3{font-size:22px;margin:4px 0 6px}
+.of .rt div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border);font-size:18px}
+.of .rt div:first-child{border:0}
+.of .rt b{color:var(--gold)}
+.of .perk{border-top:1px solid var(--border);margin-top:22px;padding-top:18px}
+.of .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.of .goals h3{font-size:20px;margin-bottom:6px;color:var(--gold)}
+.of .net{margin-top:12px}
+.of .net b{font-size:18px;color:var(--gold)}
+.of .net p{color:var(--muted)}
+.of .why{padding:36px 28px}
+.of .why h2{font-size:clamp(28px,4.6vw,42px);max-width:20ch;text-wrap:balance}
+.of .why h2 b{color:var(--gold)}
+.of .why p{font-size:19px;max-width:60ch;margin-top:14px}
+.of .need{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.of .need .num{font-size:42px;font-weight:800;color:var(--gold)}
+.of .need>div+div{border-left:1px solid var(--border);padding-left:20px}
+.of .fill{border:2px dashed var(--gold);border-radius:12px;padding:12px 16px;margin-top:20px;background:#ffd63914}
+.of .fill b,.of .fill span{display:block}
+.of .fill b{color:var(--gold)}
+.of .own{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.of .own .fill{margin:12px 0}
+.of .face{height:220px;display:grid;place-items:center;text-align:center}
+.of .ask{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin-top:20px}
+.of .ask h3{font-size:20px;margin-bottom:6px}
+.of .ask p{color:var(--muted)}
+.of .ask p b{color:#fff}
+.of .ask .fill{margin-top:10px;padding:8px 14px;font-size:15px}
+.of .one{font-size:24px;line-height:1.35;font-weight:500;margin:0 0 28px!important}
+.of .one b{color:var(--gold)}
+.of .bank{margin-top:26px}
+.of .bank .cmp{margin-top:8px}
+.of .cmp{display:grid;grid-template-columns:110px 1fr 200px;gap:14px 16px;align-items:center}
+.of .cmp i{display:block;height:20px;border-radius:7px;transition:width .5s}
+.of .cmp b{font-size:18px}
+.of .plan button{font-size:20px;min-height:58px}
+.of .out{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.of .out .num{font-size:clamp(50px,9vw,76px);font-weight:800;color:var(--gold);line-height:1}
+.of .tl{position:relative;height:18px;border-radius:9px;background:#0a1236a6;overflow:hidden;margin-bottom:12px}
+.of .tl i{position:absolute;inset:0 auto 0 0;transition:width .5s}
+.of .tl .full1{background:var(--gold)}
+.of .tl .cap1{background:linear-gradient(90deg,#4A6BD8,#8fb0ff)}
+.of .key{display:grid;gap:6px}
+.of .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:9px;background:#7f9ff2}
+.of .key span+span::before{background:var(--gold)}
+.of .safe{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;margin-top:20px}
+.of .safe h3{font-size:20px;margin-bottom:4px}
+.of .safe p{color:var(--muted)}
+.of .risk{margin:14px 0 0;padding-left:20px}
+.of .risk li{margin-bottom:8px}
+.of .end{display:grid;grid-template-columns:1.2fr 1fr;padding:0;overflow:hidden}
+.of .end>div{padding:32px}
+.of .end h2{font-size:34px}
+.of .end p{margin:12px 0 22px;font-size:18px}
+.of .end figure{margin:0;min-height:260px;background:url(/assets/commercial/team-at-work.jpg) center/cover}
+@media(max-width:700px){.of .top0{padding:22px;min-height:560px}
+.of .half,.of .end,.of .safe,.of .ref,.of .goals,.of .need,.of .own,.of .ask{grid-template-columns:1fr}
+.of .need{gap:14px}
+.of .need>div+div{border-left:0;border-top:1px solid var(--border);padding:14px 0 0}
+.of .need .num{font-size:36px}
+.of .face{height:150px}
+.of .one{font-size:20px}
+.of .own{gap:6px}
+.of .ref{gap:14px}
+.of .ref .num{font-size:60px}
+.of .rt div{font-size:16px}
+.of .out{grid-template-columns:1fr;gap:16px}
+.of .deal{grid-template-columns:1fr;gap:0}
+.of .deal>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:10px 0!important}
+.of .deal .num{font-size:28px}
+.of .deal>div+div{border-left:0;border-top:1px solid var(--border)}
+.of .facts div{grid-template-columns:112px 1fr}
+.of .facts .num{font-size:32px}
+.of .card h2{font-size:25px}
+.of .eq .num{font-size:22px}
+.of .end>div{padding:24px}
+.of .seg button{font-size:14px}
+.of .plan button{font-size:16px}
+.of .cmp{grid-template-columns:1fr auto;gap:6px 12px}
+.of .cmp div{grid-column:1/-1;order:0;margin-bottom:10px}
+.of .cmp span:nth-of-type(1){order:-3}
+.of .cmp b:nth-of-type(1){order:-2}
+.of .cmp div:nth-of-type(1){order:-1}
+.of .cmp b:nth-of-type(2){order:1}
+.of .cmp span:nth-of-type(2){order:1}
+.of .cmp div:nth-of-type(2){order:2}
+.of .btn{width:100%}
+}
 </style></head><body>
 <main class="wrap">
 <section id="investor">
@@ -139,6 +260,7 @@ body:not(.gate)::before{content:"";position:fixed;inset:0;z-index:-1;background:
   <label class="full">Use of funds (optional)<input id="tUse" maxlength="160"></label>
   <button class="gold">Save details</button><button type="button" class="line" id="access"></button></form></div>
  <div class="card" id="rvCard" hidden><h2 id="rvTitle"></h2><p class="muted" id="rvState" style="margin:8px 0 14px"></p><button class="gold" id="rvBtn"></button></div>
+ <div class="card" id="ofCard" hidden><h2 id="ofTitle"></h2><p class="muted" id="ofState" style="margin:8px 0 14px"></p><button class="gold" id="ofSee">See the page</button> <button class="line" id="ofBtn"></button></div>
  <div class="card"><h2>Change a PIN</h2><form id="pinForm">
   <label>Whose PIN<select id="nWho"></select></label>
   <label>New 4-digit PIN<input id="nPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
@@ -209,8 +331,20 @@ function sliders(){$('dash').querySelectorAll('.hm').forEach(b=>{const t=b.query
  go=d=>t.scrollBy({left:d*(t.firstElementChild.getBoundingClientRect().width+12),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),sync=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};
  t.onscroll=()=>{sync();wake()};new ResizeObserver(sync).observe(t);p.onclick=()=>go(-1);n.onclick=()=>go(1);sync()})}
 
+/* Offer page: all wording and figures come from the server after login */
+function offer(){const o=S.offer,d=o.d;let pl=0,sk=1;
+ $('dash').innerHTML=`<div class="of"><div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>${esc(o.name)}</h1><div class="muted small">Private page. Please don't share it.</div></div></div><button class="line" id="out">${viewing?'Back to owner view':'Log out'}</button></div>${d.html}</div>`;
+ const draw=()=>{const[IN,pc,q]=d.plans[pl],CAP=IN*d.cap,MAX=CAP/(Math.min(...d.x)*pc/100),m=d.x[sk]*pc/100,a=IN/m,b=CAP/m,t=q.reduce((n,x)=>n+x[2],0),left=IN-t,pay=peso(Math.round(m/100)*100),ry=d.years[sk];
+  $('eq').innerHTML=q.map(x=>`<div class="eq"><b>${esc(x[0])}</b><p>${esc(x[1])}</p><span class="num">${peso(x[2])}</span></div>`).join('')+`<div class="eq sum"><b>Equipment total</b><p>${left>1000?`The other ${peso(left)} goes to pads, floor chemicals, delivery and training. `:''}Online prices from December 2026. Final quotes may differ.</p><span class="num">${peso(t)}</span></div>`;
+  $('one').innerHTML=`Put in <b>${peso(IN)}</b>. Get about <b>${pay} a month</b> until you’ve received <b>${peso(CAP)}</b>.`;
+  $('d1').textContent=peso(IN);$('d2').textContent=pc+'%';$('d3').textContent=peso(CAP);$('d4').textContent='is where payouts stop: your money plus '+peso(CAP-IN);
+  $('amt').textContent=pay;$('t1').style.width=a/MAX*100+'%';$('t2').style.width=b/MAX*100+'%';$('k1').textContent=`Your ${peso(IN)} is back in about ${Math.round(a)} months`;$('k2').textContent=`Full ${peso(CAP)} in about ${Math.round(b)} months`;
+  $('ry').style.width=ry/30*100+'%';$('rt').textContent='about '+ry+'% a year';
+  for(const[i,v]of[['seg',sk],['plan',pl]])$(i).querySelectorAll('button').forEach((e,n)=>e.setAttribute('aria-pressed',n==v))};
+ $('seg').onclick=e=>{const b=e.target.closest('button');if(b){sk=+b.dataset.k;draw()}};$('plan').onclick=e=>{const b=e.target.closest('button');if(b){pl=+b.dataset.p;draw()}};draw();sliders()}
+
 /* Investor page */
-function dash(){const v=S.inv[viewing?sel:0],l=sched(v),T=total(v),p=paid(v),cm=isCap(v),today=iso(new Date()),nx=due(v),n=nx[0],na=n?sum(nx.filter(x=>x.d==n.d).map(x=>x.a)):0,pc=T?Math.min(100,Math.round(p/T*100)):0;
+function dash(){if(role=='prospect'||viewing=='offer')return offer();const v=S.inv[viewing?sel:0],l=sched(v),T=total(v),p=paid(v),cm=isCap(v),today=iso(new Date()),nx=due(v),n=nx[0],na=n?sum(nx.filter(x=>x.d==n.d).map(x=>x.a)):0,pc=T?Math.min(100,Math.round(p/T*100)):0;
  const head=`<div class="head"><div class="who"><img src="/assets/investors/logo.png" alt="Clean Fresh Co."><div><h1>Hi, ${esc(v.name)}</h1><div class="muted small">Investor account</div></div></div><button class="line" id="out">${viewing?'Back to owner view':'Log out'}</button></div>`+(S.review?`<div class="tabs"><button data-tab="money" aria-pressed="${tab=='money'}">My investment</button><button data-tab="review" aria-pressed="${tab=='review'}">${esc(S.review.d.year)} in review</button></div>${viewing&&!S.review.on&&tab=='review'?'<p class="small" style="color:var(--gold);margin:0 0 14px">Hidden. Investors cannot see this tab yet.</p>':''}`:'');
  if(tab=='review'&&S.review){$('dash').innerHTML=head+review(S.review.d);sliders();return}
  const use=v.use?`<div class="card purpose"><div><h2>Use of funds</h2><p>${esc(v.use)}</p></div><figure><figcaption>A cinema cleaned by our team</figcaption></figure></div>`:'';
@@ -244,11 +378,12 @@ function owner(){const v=S.inv[sel],all=S.inv.flatMap(due),nd=all.map(q=>q.d).so
  const o=due(v);$('pFor').innerHTML=o.map(x=>`<option value="${x.k}">${x.t}, due ${fmt(x.d)}</option>`).join('')||'<option value="">All payments made</option>';$('pSave').disabled=!o.length;fillAmt();
  for(const[i,x]of Object.entries({tName:v.name,tInv:v.amt,tStart:v.start,tMode:v.mode,tRate:v.rate||'',tFix:v.fix||'',tMon:v.mon||'',tFirst:v.first,tLump:v.lump,tUse:v.use}))$(i).value=x;modeUI();
  const R=S.review;$('rvCard').hidden=!R;if(R){$('rvTitle').textContent=R.d.year+' in review';$('rvState').textContent=R.on?'Investors can see this tab now.':'Hidden. Only you can see it, through "See what '+v.name+' sees".';$('rvBtn').textContent=R.on?'Hide from investors':'Show to investors'}
+ const O=S.offer;$('ofCard').hidden=!O;if(O){$('ofTitle').textContent=O.name+' page';$('ofState').textContent=O.on?'On. Anyone with this PIN can open it.':'Off. The PIN does not work.';$('ofBtn').textContent=O.on?'Turn off':'Turn on'}
  $('access').textContent=v.on?'Turn off access':'Turn on access';
- const w=$('nWho').value;$('nWho').innerHTML=S.inv.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+'<option value="me">My owner PIN</option>';if(w)$('nWho').value=w}
+ const w=$('nWho').value;$('nWho').innerHTML=S.inv.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')+(O?`<option value="${O.id}">${esc(O.name)}</option>`:'')+'<option value="me">My owner PIN</option>';if(w)$('nWho').value=w}
 function fillAmt(){const x=sched(S.inv[sel]).find(x=>x.k==$('pFor').value);$('pAmt').value=x?x.a:''}
 function modeUI(){const c=$('tMode').value=='capital';$('lRate').hidden=c;$('lFix').hidden=!c;$('lLump').hidden=c;$('tRate').required=!c;$('tFix').required=c}
-async function load(){const j=await rpc('inv_data',{p_token:token});S=j;role=j.role;if(sel>=S.inv.length)sel=0}
+async function load(){const j=await rpc('inv_data',{p_token:token});S=j;role=j.role;if(S.inv&&sel>=S.inv.length)sel=0}
 function show(){const o=role=='owner'&&!viewing;document.body.classList.toggle('gate',!role);$('owner').hidden=!o;$('investor').hidden=o;$('login').hidden=!!role;$('dash').hidden=!role||o;
  if(o)owner();else if(role)dash();mark();scrollTo(0,0)}
 function logout(msg){if(token)fetch(API+'inv_logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token}),keepalive:true}).catch(()=>{});
@@ -264,9 +399,9 @@ async function key(k){if(busy)return;if(k=='Clear')pin='';else if(k=='Delete')pi
 
 /* Privacy */
 function mark(){const on=role&&(role!='owner'||viewing);$('wm').hidden=!on;if(!on){document.body.style.removeProperty('--wm');return}
- const v=S.inv[viewing?sel:0],t=esc(v.name)+' · '+new Date().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}),u='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="330" height="170"><text x="165" y="90" text-anchor="middle" transform="rotate(-22 165 85)" font-family="sans-serif" font-size="14" fill="#fff" fill-opacity=".17" stroke="#000" stroke-opacity=".12" stroke-width=".4">${t}</text></svg>`).replace(/'/g,'%27')+'")';
+ const v=role=='prospect'||viewing=='offer'?S.offer:S.inv[viewing?sel:0],t=esc(v.name)+' · '+new Date().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}),u='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="330" height="170"><text x="165" y="90" text-anchor="middle" transform="rotate(-22 165 85)" font-family="sans-serif" font-size="14" fill="#fff" fill-opacity=".17" stroke="#000" stroke-opacity=".12" stroke-width=".4">${t}</text></svg>`).replace(/'/g,'%27')+'")';
  document.body.style.setProperty('--wm',u);$('wm').style.backgroundImage=u}
-const cover=()=>{if(role=='investor'){if($('proof').open)$('proof').close();$('cover').hidden=false}};
+const cover=()=>{if(role=='investor'||role=='prospect'){if($('proof').open)$('proof').close();$('cover').hidden=false}};
 const wake=()=>{clearTimeout(idle);if(role)idle=setTimeout(()=>logout('Logged out after 5 minutes of no activity.'),3e5)};
 
 /* Proof files: photos are shrunk before upload */
@@ -304,6 +439,7 @@ $('termForm').onsubmit=e=>{e.preventDefault();const v=S.inv[sel],c=$('tMode').va
  const ks=new Set(sched({...v,...t}).map(x=>x.k));if(Object.keys(v.pays).some(k=>!ks.has(k)))throw Error('Not saved: a recorded payment would drop out of this schedule.');
  const j=await rpc('inv_save_terms',{p_token:token,p_investor:v.id,p_terms:t});if(!j.ok)throw Error('Not saved. Please try again.');await load();owner();toast('Details saved')})};
 $('access').onclick=e=>{const v=S.inv[sel];act(e.target,async()=>{await rpc('inv_set_access',{p_token:token,p_investor:v.id,p_on:!v.on});await load();owner();toast(v.on?'Access is off':'Access is on')})};
+$('ofSee').onclick=()=>{viewing='offer';show()};$('ofBtn').onclick=e=>{const o=S.offer;act(e.target,async()=>{await rpc('inv_set_access',{p_token:token,p_investor:o.id,p_on:!o.on});await load();owner();toast(o.on?'Page is off':'Page is on')})};
 $('rvBtn').onclick=e=>{const on=!S.review.on;act(e.target,async()=>{const j=await rpc('inv_set_review',{p_token:token,p_on:on});if(!j.ok)throw Error('Not saved. Please try again.');await load();owner();toast(on?'Investors can now see it':'Hidden from investors')})};
 $('pinForm').onsubmit=e=>{e.preventDefault();const w=$('nWho').value;act(e.target,async()=>{const j=await rpc('inv_set_pin',{p_token:token,p_investor:w=='me'?null:+w,p_pin:$('nPin').value});
  if(j.error)throw Error(j.error=='used'?'That PIN is already used. Pick another.':'Use exactly 4 digits.');$('nPin').value='';toast('PIN changed')})};
